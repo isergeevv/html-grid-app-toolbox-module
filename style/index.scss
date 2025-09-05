@@ -1,0 +1,61 @@
+.app-container > .app-module[data-label='toolbox'] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50px;
+  height: 100%;
+  background-color: rgba(var(--gridapp-toolbox-bg-color), 1);
+
+  z-index: 100;
+
+  > ul.tools {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+
+    > li.tool {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+
+      > button {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+      }
+    }
+  }
+}
+
+.app-container:has(> .app-grid[data-active-tool='grab'])
+  > .app-module[data-label='toolbox']
+  > ul.tools
+  > li.tool
+  > button[data-tool-type='grab'] {
+  background-color: green;
+}
+
+.app-container:has(> .app-grid[data-active-tool='resize'])
+  > .app-module[data-label='toolbox']
+  > ul.tools
+  > li.tool
+  > button[data-tool-type='resize'] {
+  background-color: green;
+}
+
+.app-container:has(> .app-grid[data-active-tool='connector'])
+  > .app-module[data-label='toolbox']
+  > ul.tools
+  > li.tool
+  > button[data-tool-type='connector'] {
+  background-color: green;
+}
+
+.app-container:has(.app-grid[data-moving='element']) > .app-module[data-label='toolbox'] {
+  opacity: 0.1;
+  pointer-events: none;
+}
